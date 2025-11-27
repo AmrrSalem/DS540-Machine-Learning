@@ -179,9 +179,10 @@ def create_distribution_plot(results, metric_key, metric_name):
     colors = {'Random': 'gray', 'Most Popular': 'orange',
               'Q-Learning': 'blue', 'DQN': 'green'}
 
-    for agent, color in colors.items():
-        if f'all_{metric_key}' in results[agent]:
+    for agent in results.keys():
+        if agent in colors and f'all_{metric_key}' in results[agent]:
             data = results[agent][f'all_{metric_key}']
+            color = colors.get(agent, 'blue')
             fig.add_trace(go.Violin(
                 y=data,
                 name=agent,
